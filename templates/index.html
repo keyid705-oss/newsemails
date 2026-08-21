@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Newsemail - Stay Informed{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Newsemail</h1>
+  <p class="tagline">
+    Get the news delivered straight to your inbox. Sign up, subscribe,
+    and unsubscribe any time you like.
+  </p>
+
+  <div class="hero-actions">
+    {% if user %}
+      <a class="btn btn-primary" href="{{ url_for('account') }}">Go to your account</a>
+    {% else %}
+      <a class="btn btn-primary" href="{{ url_for('signup') }}">Sign Up</a>
+      <a class="btn btn-secondary" href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

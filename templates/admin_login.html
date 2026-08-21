@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - Newsemail{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Admin Login</h1>
+  <p class="muted">
+    Admin access uses the same login form as regular accounts. Log in with
+    the designated admin email address below - access is determined
+    server-side and is not based on this page's URL.
+  </p>
+  <form method="POST" action="{{ url_for('login') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required autocomplete="email">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required autocomplete="current-password">
+
+    <button type="submit" class="btn btn-primary">Log In</button>
+  </form>
+</section>
+{% endblock %}

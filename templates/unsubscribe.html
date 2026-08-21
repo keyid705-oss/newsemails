@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Unsubscribed - Newsemail{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>You've Been Unsubscribed</h1>
+  <p>
+    You will no longer receive newsletter emails from Newsemail. If this was
+    a mistake, you can log in to your account and re-subscribe at any time.
+  </p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">Return Home</a>
+</section>
+{% endblock %}

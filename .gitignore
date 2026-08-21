@@ -1,0 +1,37 @@
+# Environment variables / secrets
+.env
+secrets/
+local_settings.py
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+database/*.db
+instance/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

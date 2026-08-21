@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Send News - Newsemail{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Send News</h1>
+  <p class="muted">
+    This will email every currently subscribed user (excluding the admin
+    address). Each recipient gets an individual email with an unsubscribe
+    link.
+  </p>
+
+  <form method="POST" action="{{ url_for('send_news') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" required maxlength="200">
+
+    <label for="message">News Message</label>
+    <textarea id="message" name="message" rows="10" required></textarea>
+
+    <button type="submit" class="btn btn-primary" id="send-news-btn">
+      Send to All Subscribers
+    </button>
+  </form>
+
+  <p><a href="{{ url_for('admin_dashboard') }}">&larr; Back to Admin Dashboard</a></p>
+</section>
+{% endblock %}

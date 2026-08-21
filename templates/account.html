@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Your Account - Newsemail{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Your Account</h1>
+
+  <div class="account-details">
+    <p><strong>Email:</strong> {{ user['email'] }}</p>
+    <p><strong>Member since:</strong> {{ user['created_at'][:10] }}</p>
+    <p>
+      <strong>Subscription status:</strong>
+      {% if user['subscribed'] %}
+        <span class="badge badge-success">Subscribed</span>
+      {% else %}
+        <span class="badge badge-muted">Unsubscribed</span>
+      {% endif %}
+    </p>
+  </div>
+
+  <form method="POST" action="{{ url_for('toggle_subscription') }}" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if user['subscribed'] %}
+      <button type="submit" class="btn btn-secondary">Unsubscribe</button>
+    {% else %}
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    {% endif %}
+  </form>
+
+  <form method="POST" action="{{ url_for('logout') }}" class="inline-form">
+    <button type="submit" class="btn btn-secondary">Logout</button>
+  </form>
+
+  <hr>
+
+  <h2 class="danger-heading">Danger Zone</h2>
+  <form method="POST" action="{{ url_for('delete_account') }}" class="inline-form"
+        onsubmit="return confirm('Are you sure you want to permanently delete your account? This cannot be undone.');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-danger">Delete Account</button>
+  </form>
+</section>
+{% endblock %}

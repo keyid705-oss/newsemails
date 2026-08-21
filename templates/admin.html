@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Newsemail{% endblock %}
+
+{% block content %}
+<section class="admin-panel">
+  <h1>Admin Dashboard</h1>
+
+  <div class="admin-stats">
+    <div class="stat-card">
+      <span class="stat-number">{{ subscriber_count }}</span>
+      <span class="stat-label">Active Subscribers</span>
+    </div>
+  </div>
+
+  <div class="admin-actions">
+    <a class="btn btn-primary" href="{{ url_for('send_news') }}">Send News</a>
+  </div>
+
+  <h2>All Users</h2>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Created</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u['email'] }}</td>
+        <td>{{ u['created_at'][:10] }}</td>
+        <td>
+          {% if u['subscribed'] %}
+            <span class="badge badge-success">Subscribed</span>
+          {% else %}
+            <span class="badge badge-muted">Unsubscribed</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if u['email'] != admin_email %}
+          <form method="POST" action="{{ url_for('admin_delete_subscriber', user_id=u['id']) }}"
+                onsubmit="return confirm('Delete this user permanently?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-danger btn-small">Delete</button>
+          </form>
+          {% else %}
+            <span class="muted">Admin</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
